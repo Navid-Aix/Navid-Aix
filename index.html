@@ -1,0 +1,4268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    
+    <!-- Preview Meta Tags -->
+    <meta property="og:title" content="Byte Bomber - Premium OTP Sender">
+    <meta property="og:description" content="Send OTP messages with premium features. Christmas special edition with festive effects!">
+    <meta property="og:image" content="http://bytebomber.free.nf/tg.jpg">
+    <meta property="og:url" content="http://bytebomber.free.nf">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Byte Bomber - Premium OTP Sender">
+    <meta name="twitter:description" content="Send OTP messages with premium features. Christmas special edition!">
+    <meta name="twitter:image" content="http://bytebomber.free.nf/tg.jpg">
+    
+    <title>Byte Bomber - Premium OTP Sender 🎄</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+        :root {
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Poppins', sans-serif;
+            --primary-color: #FF3B30; /* Christmas Red */
+            --secondary-color: #34C759; /* Christmas Green */
+            --accent-color: #FF9500; /* Christmas Orange */
+            --success-color: #34C759;
+            --danger-color: #FF3B30;
+            --warning-color: #FF9500;
+            --info-color: #5AC8FA;
+            --purple-color: #AF52DE;
+            --pink-color: #FF2D55;
+            --dark-bg: #000000;
+            --darker-bg: #0A0A0A;
+            --card-bg: rgba(28, 28, 30, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --text-primary: #FFFFFF;
+            --text-secondary: #EBEBF5;
+            --text-tertiary: #8E8E93;
+            --blur-intensity: blur(20px);
+            --border-radius: 20px;
+            --border-radius-sm: 14px;
+            --border-radius-lg: 28px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --christmas-red: #FF3B30;
+            --christmas-green: #34C759;
+            --christmas-gold: #FFD700;
+            --christmas-silver: #C0C0C0;
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        html {
+            height: 100%;
+            background: var(--dark-bg);
+        }
+        
+        body { 
+            font-family: var(--font-family); 
+            transition: var(--transition); 
+            -webkit-font-smoothing: antialiased;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Snow Effect - Multiple Types */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            overflow: hidden;
+        }
+        
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Different snowflake sizes and speeds */
+        .snowflake-small {
+            font-size: 14px;
+            animation-duration: 12s;
+            animation-delay: 0s;
+        }
+        
+        .snowflake-medium {
+            font-size: 20px;
+            animation-duration: 15s;
+            animation-delay: 1s;
+        }
+        
+        .snowflake-large {
+            font-size: 28px;
+            animation-duration: 20s;
+            animation-delay: 2s;
+        }
+        
+        .snowflake-slow {
+            animation-duration: 25s;
+            opacity: 0.6;
+        }
+        
+        .snowflake-fast {
+            animation-duration: 8s;
+            opacity: 0.9;
+        }
+        
+        /* Different snowflake characters */
+        .snowflake-1::before { content: "❄"; }
+        .snowflake-2::before { content: "❅"; }
+        .snowflake-3::before { content: "❆"; }
+        .snowflake-4::before { content: "⛄"; }
+        .snowflake-5::before { content: "✨"; }
+        .snowflake-6::before { content: "💎"; }
+        .snowflake-7::before { content: "⭐"; }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Additional falling animation with sway */
+        @keyframes fallWithSway {
+            0% {
+                transform: translateY(-10px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateX(15px);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(-15px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .snowflake-sway {
+            animation-name: fallWithSway;
+        }
+        
+        /* Christmas Decoration */
+        .christmas-decoration {
+            position: fixed;
+            z-index: 9997;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .holly {
+            color: var(--christmas-green);
+            font-size: 32px;
+            animation: sway 3s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(52, 199, 89, 0.5);
+        }
+        
+        .bell {
+            color: var(--christmas-gold);
+            font-size: 28px;
+            animation: ring 2s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .gift {
+            color: var(--christmas-red);
+            font-size: 30px;
+            animation: bounce 2s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255, 59, 48, 0.5);
+        }
+        
+        .star {
+            color: var(--christmas-gold);
+            font-size: 36px;
+            animation: spin 4s linear infinite;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+        }
+        
+        .tree {
+            color: var(--christmas-green);
+            font-size: 40px;
+            animation: sway 5s ease-in-out infinite;
+            text-shadow: 0 0 15px rgba(52, 199, 89, 0.6);
+        }
+        
+        .snowman {
+            color: white;
+            font-size: 34px;
+            animation: bounce 3s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .reindeer {
+            color: #8B4513;
+            font-size: 32px;
+            animation: moveReindeer 4s ease-in-out infinite;
+        }
+        
+        .candle {
+            color: var(--accent-color);
+            font-size: 26px;
+            animation: flicker 1.5s ease-in-out infinite;
+            text-shadow: 0 0 8px rgba(255, 149, 0, 0.6);
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+        
+        @keyframes ring {
+            0%, 100% { transform: rotate(-10deg) scale(1); }
+            25% { transform: rotate(10deg) scale(1.1); }
+            50% { transform: rotate(-10deg) scale(1); }
+            75% { transform: rotate(10deg) scale(1.1); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.1); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        @keyframes moveReindeer {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(10px) rotate(5deg); }
+            50% { transform: translateX(0) rotate(0deg); }
+            75% { transform: translateX(-10px) rotate(-5deg); }
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        
+        /* Christmas Lights */
+        .christmas-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            background: linear-gradient(90deg, 
+                #FF0000, #FF7F00, #FFFF00, #00FF00, 
+                #0000FF, #4B0082, #8B00FF, #FF0000);
+            background-size: 200% 100%;
+            animation: lightsMove 3s linear infinite;
+            z-index: 9996;
+            opacity: 0.4;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes lightsMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+        
+        #app { 
+            max-width: 500px; 
+            margin: 0 auto; 
+            padding-bottom: 100px;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page { 
+            display: none; 
+            padding: 15px; 
+            animation: fadeIn 0.5s ease-out; 
+        }
+        
+        .page.active { 
+            display: block; 
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        /* Header Styles - More Space at Top */
+        .app-header {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 25px 20px 20px 20px;
+            border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+            box-shadow: var(--glass-shadow);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-top: max(env(safe-area-inset-top), 25px);
+        }
+        
+        .app-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .app-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--christmas-red), var(--christmas-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .theme-toggle {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Updated Profile Card - iPhone Glass Style */
+        .profile-card-glass {
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.1) 0%, 
+                rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .profile-card-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+        
+        #user-photo { 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 50%; 
+            border: 2px solid rgba(255, 255, 255, 0.2); 
+            object-fit: cover; 
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            transition: var(--transition);
+        }
+        
+        #user-photo:hover {
+            transform: scale(1.05);
+            border-color: var(--christmas-red);
+        }
+        
+        .user-info-glass {
+            flex-grow: 1;
+        }
+        
+        #user-name { 
+            font-size: 1.3rem; 
+            font-weight: 700; 
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #FFFFFF, #EBEBF5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .user-id-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .user-id-container:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .user-id-label {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+        
+        .user-id-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--christmas-red);
+        }
+        
+        .copy-icon {
+            margin-left: auto;
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+        }
+        
+        #user-balance-container { 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        #user-balance { 
+            font-size: 1.4rem; 
+            font-weight: 800; 
+            color: var(--christmas-gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            color: var(--christmas-red);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--christmas-red);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.2);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--christmas-red) 0%, var(--christmas-green) 100%);
+            color: white;
+            border: none;
+            padding: 18px 24px;
+            border-radius: var(--border-radius-sm);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 59, 48, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            background: #8E8E93;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn:disabled::before {
+            display: none;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-color) 0%, #30D158 100%);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #FF9F0A 100%);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger-color) 0%, #FF375F 100%);
+        }
+        
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple-color) 0%, #AF52DE 100%);
+        }
+        
+        .btn-pink {
+            background: linear-gradient(135deg, var(--pink-color) 0%, #FF2D55 100%);
+        }
+        
+        .progress-container {
+            margin: 25px 0;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--christmas-red) 0%, var(--christmas-green) 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg, 
+                rgba(255, 255, 255, 0.2) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                rgba(255, 255, 255, 0.2) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            background-size: 20px 20px;
+            animation: move 1s linear infinite;
+            border-radius: 4px;
+        }
+        
+        @keyframes move {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 0; }
+        }
+        
+        .results {
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .result-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: var(--border-radius-sm);
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid var(--christmas-red);
+            transition: var(--transition);
+        }
+        
+        .result-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+        
+        .summary {
+            text-align: center;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.05);
+            margin-top: 25px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .success-count {
+            font-size: 2.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--success-color), #30D158);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 15px 0;
+        }
+        
+        .info-box {
+            background: rgba(255, 59, 48, 0.1);
+            border-left: 4px solid var(--christmas-red);
+            padding: 18px;
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--christmas-red);
+        }
+        
+        .error {
+            color: var(--danger-color);
+            background: rgba(255, 59, 48, 0.1);
+            padding: 15px;
+            border-radius: var(--border-radius-sm);
+            margin: 20px 0;
+            display: none;
+            border-left: 4px solid var(--danger-color);
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .success {
+            color: var(--success-color);
+            background: rgba(52, 199, 89, 0.1);
+            padding: 15px;
+            border-radius: var(--border-radius-sm);
+            margin: 20px 0;
+            display: none;
+            border-left: 4px solid var(--success-color);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 18px; 
+            margin: 25px 0; 
+        }
+        
+        .stat-card { 
+            padding: 22px; 
+            border-radius: var(--border-radius); 
+            text-align: center; 
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .stat-card h3 { 
+            font-size: 0.9rem; 
+            font-weight: 500; 
+            margin-bottom: 10px; 
+            text-transform: uppercase; 
+            opacity: 0.9;
+        }
+        
+        .stat-card p { 
+            font-size: 1.7rem; 
+            font-weight: 700; 
+        }
+        
+        .history-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 18px; 
+            border-radius: var(--border-radius-sm); 
+            margin-bottom: 12px; 
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .history-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+        
+        .history-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .history-details p { margin: 0; } 
+        .history-details p:first-child { font-weight: 600; }
+        
+        .history-status { 
+            padding: 7px 14px; 
+            border-radius: 20px; 
+            font-size: 0.8rem; 
+            font-weight: 600; 
+            color: white; 
+            text-transform: capitalize; 
+        }
+        
+        .status-completed { background: linear-gradient(135deg, var(--success-color), #30D158); } 
+        .status-pending { background: linear-gradient(135deg, var(--warning-color), #FF9F0A); } 
+        .status-failed { background: linear-gradient(135deg, var(--danger-color), #FF375F); }
+        
+        .bottom-nav { 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            right: 0; 
+            max-width: 500px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: space-around; 
+            padding: 18px 0; 
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border-top: 1px solid var(--glass-border); 
+            z-index: 1000; 
+            border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+            box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-btn { 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            font-family: var(--font-family); 
+            font-size: 0.8rem; 
+            transition: var(--transition); 
+            flex-grow: 1; 
+            padding: 10px 5px;
+            border-radius: var(--border-radius-sm);
+            color: var(--text-tertiary);
+            position: relative;
+        }
+        
+        .nav-btn i { 
+            font-size: 1.6rem; 
+            margin-bottom: 5px; 
+            transition: var(--transition);
+        } 
+        
+        .nav-btn.active { 
+            color: var(--christmas-red); 
+            transform: translateY(-5px);
+        }
+        
+        .nav-btn.active i {
+            transform: scale(1.1);
+        }
+        
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--christmas-red);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-btn.active::after {
+            opacity: 1;
+            bottom: -12px;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 30px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title:after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--christmas-red), transparent);
+        }
+        
+        .wallet-card {
+            background: linear-gradient(135deg, var(--christmas-red) 0%, var(--christmas-green) 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wallet-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+        }
+        
+        .wallet-title {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+        
+        .wallet-balance {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        
+        .referral-card {
+            background: linear-gradient(135deg, var(--success-color) 0%, #30D158 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .referral-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 25px;
+            color: var(--text-tertiary);
+        }
+        
+        .empty-state i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .admin-section {
+            margin-bottom: 35px;
+        }
+        
+        .admin-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .user-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .action-btn-small {
+            padding: 7px 14px;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .action-btn-small:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-add { background: var(--success-color); color: white; }
+        .btn-remove { background: var(--danger-color); color: white; }
+        .btn-ban { background: #8E8E93; color: white; }
+        .btn-unban { background: var(--warning-color); color: white; }
+        
+        #app-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #000000 0%, #0A0A0A 100%);
+            color: white;
+        }
+        
+        .christmas-spinner {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            animation: christmasSpin 2s linear infinite;
+        }
+        
+        .christmas-spinner::before {
+            content: '🎄';
+            font-size: 80px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-shadow: 0 0 20px var(--christmas-green);
+        }
+        
+        @keyframes christmasSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .popup-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.6); 
+            display: none; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 10000; 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+        
+        .popup-content { 
+            padding: 35px; 
+            border-radius: var(--border-radius-lg); 
+            text-align: center; 
+            max-width: 85%; 
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            animation: popupIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes popupIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .popup-content h2 { margin-bottom: 20px; color: var(--christmas-red); } 
+        .popup-content p { margin-bottom: 25px; }
+        
+        .popup-close-btn { 
+            padding: 14px 30px; 
+            border: none; 
+            border-radius: var(--border-radius-sm); 
+            color: #fff; 
+            background: linear-gradient(135deg, var(--christmas-red) 0%, var(--christmas-green) 100%);
+            cursor: pointer; 
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .popup-close-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .telegram-only-message {
+            text-align: center;
+            padding: 50px 25px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border-radius: var(--border-radius);
+            margin: 25px;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+        }
+
+        .telegram-only-message h2 {
+            color: var(--christmas-red);
+            margin-bottom: 20px;
+        }
+
+        .telegram-only-message .btn {
+            margin-top: 25px;
+            max-width: 220px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .banned-message {
+            text-align: center;
+            padding: 50px 25px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border-radius: var(--border-radius);
+            margin: 25px;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+        }
+
+        .banned-message h2 {
+            color: var(--danger-color);
+            margin-bottom: 20px;
+        }
+
+        .banned-message i {
+            font-size: 4.5rem;
+            color: var(--danger-color);
+            margin-bottom: 25px;
+        }
+
+        .insufficient-balance {
+            text-align: center;
+            padding: 35px 25px;
+            background: rgba(255, 59, 48, 0.1);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--danger-color);
+            margin: 25px 0;
+            border: 1px solid rgba(255, 59, 48, 0.2);
+        }
+
+        .insufficient-balance h3 {
+            color: var(--danger-color);
+            margin-bottom: 18px;
+        }
+
+        .operation-details {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 15px 0;
+            border: 1px solid var(--glass-border);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .detail-value {
+            text-align: right;
+        }
+
+        .operation-number {
+            background: var(--christmas-red);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .user-profile-link {
+            color: var(--christmas-red);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .user-profile-link:hover {
+            text-decoration: underline;
+        }
+        
+        .retry-container {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .retry-btn {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #FF9F0A 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .retry-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .connection-status {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1001;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .connection-online {
+            background: rgba(52, 199, 89, 0.2);
+            color: var(--success-color);
+            border: 1px solid rgba(52, 199, 89, 0.3);
+        }
+        
+        .connection-offline {
+            background: rgba(255, 59, 48, 0.2);
+            color: var(--danger-color);
+            border: 1px solid rgba(255, 59, 48, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        /* Updated Notifications Styles - Beautiful with Christmas */
+        .notification-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--christmas-red);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .notification-item {
+            padding: 18px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.08) 0%, 
+                rgba(255, 255, 255, 0.04) 100%);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+        }
+        
+        .notification-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+        
+        .notification-item.unread {
+            background: linear-gradient(135deg, 
+                rgba(255, 59, 48, 0.15) 0%, 
+                rgba(255, 59, 48, 0.08) 100%);
+            border-color: rgba(255, 59, 48, 0.3);
+            box-shadow: 0 5px 15px rgba(255, 59, 48, 0.1);
+        }
+        
+        .notification-item.read {
+            opacity: 0.8;
+        }
+        
+        .notification-item:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.12) 0%, 
+                rgba(255, 255, 255, 0.06) 100%);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .notification-icon-container {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .notification-icon-container.balance-add {
+            background: linear-gradient(135deg, 
+                rgba(52, 199, 89, 0.3) 0%, 
+                rgba(52, 199, 89, 0.15) 100%);
+            color: var(--success-color);
+            box-shadow: 0 5px 15px rgba(52, 199, 89, 0.2);
+        }
+        
+        .notification-icon-container.balance-cut {
+            background: linear-gradient(135deg, 
+                rgba(255, 59, 48, 0.3) 0%, 
+                rgba(255, 59, 48, 0.15) 100%);
+            color: var(--danger-color);
+            box-shadow: 0 5px 15px rgba(255, 59, 48, 0.2);
+        }
+        
+        .notification-icon-container.transfer_sent,
+        .notification-icon-container.transfer_received {
+            background: linear-gradient(135deg, 
+                rgba(90, 200, 250, 0.3) 0%, 
+                rgba(90, 200, 250, 0.15) 100%);
+            color: var(--info-color);
+            box-shadow: 0 5px 15px rgba(90, 200, 250, 0.2);
+        }
+        
+        .notification-icon-container.referral {
+            background: linear-gradient(135deg, 
+                rgba(255, 149, 0, 0.3) 0%, 
+                rgba(255, 149, 0, 0.15) 100%);
+            color: var(--warning-color);
+            box-shadow: 0 5px 15px rgba(255, 149, 0, 0.2);
+        }
+        
+        .notification-icon-container.system {
+            background: linear-gradient(135deg, 
+                rgba(175, 82, 222, 0.3) 0%, 
+                rgba(175, 82, 222, 0.15) 100%);
+            color: var(--purple-color);
+            box-shadow: 0 5px 15px rgba(175, 82, 222, 0.2);
+        }
+        
+        .notification-content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+        
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .notification-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .notification-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            white-space: nowrap;
+        }
+        
+        .notification-message {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+        
+        .tx-hash {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--christmas-red);
+            background: rgba(255, 59, 48, 0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin-top: 8px;
+            display: inline-block;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tx-hash:hover {
+            background: rgba(255, 59, 48, 0.2);
+        }
+        
+        .notification-status {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 8px;
+            display: inline-block;
+        }
+        
+        .status-new {
+            background: rgba(255, 59, 48, 0.2);
+            color: var(--christmas-red);
+        }
+        
+        .status-processed {
+            background: rgba(52, 199, 89, 0.2);
+            color: var(--success-color);
+        }
+        
+        .transfer-section {
+            background: linear-gradient(135deg, 
+                rgba(90, 200, 250, 0.2) 0%, 
+                rgba(90, 200, 250, 0.1) 100%);
+            border: 1px solid rgba(90, 200, 250, 0.3);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+        }
+        
+        .transfer-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            transform: rotate(30deg);
+        }
+        
+        .transfer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: var(--info-color);
+        }
+        
+        .fee-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .fee-label {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+        }
+        
+        .fee-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--warning-color);
+        }
+        
+        /* Updated Transfer Confirmation Button */
+        .confirm-transfer-btn {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #FF9F0A 100%);
+            color: white;
+            border: none;
+            padding: 18px 24px;
+            border-radius: var(--border-radius-sm);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .confirm-transfer-btn:disabled {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #FF9F0A 100%);
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .confirm-transfer-btn.confirming {
+            background: linear-gradient(135deg, var(--danger-color) 0%, #FF375F 100%);
+            animation: pulse-confirm 1s infinite;
+        }
+        
+        .confirm-transfer-btn.ready-to-confirm {
+            background: linear-gradient(135deg, var(--success-color) 0%, #30D158 100%);
+        }
+        
+        @keyframes pulse-confirm {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .transfer-instruction {
+            text-align: center;
+            padding: 12px;
+            background: rgba(255, 149, 0, 0.1);
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 149, 0, 0.2);
+            font-size: 0.9rem;
+            color: var(--warning-color);
+        }
+        
+        /* Operations Log Table */
+        .operations-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .operations-table th {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .operations-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .operations-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .operations-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        /* Transaction Details Popup */
+        .tx-details-popup {
+            text-align: left;
+            max-width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .tx-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .tx-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--info-color);
+        }
+        
+        .tx-hash-large {
+            font-family: monospace;
+            font-size: 0.9rem;
+            background: rgba(255, 59, 48, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 15px 0;
+            word-break: break-all;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tx-hash-large:hover {
+            background: rgba(255, 59, 48, 0.2);
+        }
+        
+        .tx-participants {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .tx-participant {
+            padding: 15px;
+            border-radius: var(--border-radius-sm);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .tx-participant.sender {
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .tx-participant.receiver {
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .tx-participant-label {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            margin-bottom: 5px;
+        }
+        
+        .tx-participant-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .tx-participant-id {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .tx-amount-card {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, 
+                rgba(90, 200, 250, 0.2) 0%, 
+                rgba(90, 200, 250, 0.1) 100%);
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            border: 1px solid rgba(90, 200, 250, 0.3);
+        }
+        
+        .tx-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--info-color);
+            margin: 10px 0;
+        }
+        
+        .tx-fee {
+            font-size: 0.9rem;
+            color: var(--warning-color);
+        }
+        
+        .tx-total {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 10px;
+            color: var(--text-primary);
+        }
+        
+        .tx-timestamp {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        /* Admin Mass Actions */
+        .mass-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .mass-action-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 20px;
+        }
+        
+        .mass-action-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mass-action-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .mass-action-input input {
+            flex: 1;
+        }
+        
+        /* Confirmation Dialog */
+        .confirmation-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10001;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .confirmation-content {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-intensity);
+            -webkit-backdrop-filter: var(--blur-intensity);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 90%;
+            width: 400px;
+            box-shadow: var(--glass-shadow);
+            animation: popupIn 0.3s ease-out;
+        }
+        
+        .confirmation-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--christmas-red);
+            text-align: center;
+        }
+        
+        .confirmation-message {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--text-secondary);
+        }
+        
+        .confirmation-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--warning-color);
+        }
+        
+        .confirmation-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .confirmation-buttons .btn {
+            margin: 0;
+        }
+        
+        /* Free OTPs Status */
+        .free-otps-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 59, 48, 0.1);
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 59, 48, 0.2);
+            margin-top: 10px;
+        }
+        
+        .free-otps-icon {
+            color: var(--christmas-red);
+            font-size: 1.2rem;
+        }
+        
+        .free-otps-text {
+            flex-grow: 1;
+            font-size: 0.9rem;
+        }
+        
+        .free-otps-count {
+            font-weight: 700;
+            color: var(--christmas-red);
+        }
+        
+        .free-otps-total {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        /* Christmas Theme Effects */
+        .christmas-glow {
+            animation: christmasGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes christmasGlow {
+            from { filter: drop-shadow(0 0 5px rgba(255, 59, 48, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 59, 48, 0.8)); }
+        }
+        
+        .christmas-pulse {
+            animation: christmasPulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes christmasPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Landscape Mode */
+        @media (orientation: landscape) and (max-height: 600px) {
+            #app {
+                max-width: 100%;
+                padding: 0 20px 80px;
+            }
+            
+            .app-header {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .profile-card-glass {
+                padding: 15px;
+            }
+            
+            .card {
+                padding: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .bottom-nav {
+                max-width: 100%;
+                border-radius: 0;
+                padding: 12px 0;
+            }
+            
+            .nav-btn i {
+                font-size: 1.4rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+            
+            .stat-card {
+                padding: 15px;
+            }
+            
+            .stat-card p {
+                font-size: 1.4rem;
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+            
+            .admin-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .wallet-card, .referral-card, .transfer-section {
+                padding: 22px;
+            }
+            
+            .bottom-nav {
+                padding: 15px 0;
+            }
+            
+            .nav-btn {
+                font-size: 0.75rem;
+            }
+            
+            .nav-btn i {
+                font-size: 1.4rem;
+            }
+            
+            .app-header {
+                padding: 15px;
+            }
+            
+            .operations-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+            }
+            
+            .mass-action-input {
+                flex-direction: column;
+            }
+            
+            .confirmation-content {
+                padding: 20px;
+                width: 95%;
+            }
+        }
+        
+        @media (max-width: 350px) {
+            .app-header {
+                padding: 12px;
+            }
+            
+            .page {
+                padding: 12px;
+            }
+            
+            .card {
+                padding: 18px;
+            }
+            
+            .user-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .notification-item {
+                padding: 15px;
+            }
+            
+            .notification-icon-container {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Christmas Lights -->
+    <div class="christmas-lights"></div>
+    
+    <!-- Snow Effect -->
+    <div class="snowflakes"></div>
+    
+    <!-- Christmas Decorations -->
+    <div class="christmas-decoration" style="top: 5%; left: 3%;">
+        <i class="fas fa-holly-berry holly"></i>
+    </div>
+    <div class="christmas-decoration" style="top: 10%; right: 4%;">
+        <i class="fas fa-bell bell"></i>
+    </div>
+    <div class="christmas-decoration" style="bottom: 15%; left: 8%;">
+        <i class="fas fa-gift gift"></i>
+    </div>
+    <div class="christmas-decoration" style="bottom: 25%; right: 12%;">
+        <i class="fas fa-candy-cane" style="color: #FF3B30; font-size: 32px; transform: rotate(45deg); animation: sway 4s ease-in-out infinite;"></i>
+    </div>
+    <div class="christmas-decoration" style="top: 20%; left: 15%;">
+        <i class="fas fa-star star"></i>
+    </div>
+    <div class="christmas-decoration" style="top: 25%; right: 20%;">
+        <i class="fas fa-tree tree"></i>
+    </div>
+    <div class="christmas-decoration" style="bottom: 35%; left: 20%;">
+        <i class="fas fa-snowman snowman"></i>
+    </div>
+    <div class="christmas-decoration" style="bottom: 40%; right: 25%;">
+        <i class="fas fa-reindeer reindeer"></i>
+    </div>
+    <div class="christmas-decoration" style="top: 35%; left: 25%;">
+        <i class="fas fa-candle candle"></i>
+    </div>
+    
+    <div id="app-loader">
+        <div class="christmas-spinner"></div>
+        <p style="margin-top: 20px; font-size: 1.3rem; color: var(--christmas-green);">🎄 Byte Bomber</p>
+        <p style="margin-top: 12px; font-size: 1rem; color: var(--text-secondary);">Loading Christmas Magic...</p>
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <span style="color: var(--christmas-red);">🎅</span>
+            <span style="color: var(--christmas-green);">🤶</span>
+            <span style="color: var(--christmas-gold);">🦌</span>
+            <span style="color: var(--christmas-red);">🎁</span>
+            <span style="color: var(--christmas-green);">🌟</span>
+        </div>
+    </div>
+    
+    <!-- Main Popup -->
+    <div id="popup" class="popup-overlay">
+        <div class="popup-content">
+            <div id="popup-body"></div>
+        </div>
+    </div>
+    
+    <!-- Confirmation Dialog for Transfers -->
+    <div id="confirmation-dialog" class="confirmation-dialog">
+        <div class="confirmation-content">
+            <div id="confirmation-body"></div>
+        </div>
+    </div>
+    
+    <div id="connection-status" class="connection-status connection-online" style="display: none;">
+        <i class="fas fa-wifi"></i>
+        <span>Connected</span>
+    </div>
+    
+    <div id="app" style="display: none;">
+        <!-- Telegram Only Message (shown when not in Telegram) -->
+        <div id="telegram-only-message" class="telegram-only-message" style="display: none;">
+            <h2>🚫 Telegram Only</h2>
+            <p>This app only works within Telegram Messenger. Please open it using the link below:</p>
+            <a href="https://t.me/BomberBytebot/app" class="btn">
+                <i class="fab fa-telegram"></i>
+                Open in Telegram
+            </a>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                If you're coming from a referral link, make sure to open it in Telegram.
+            </p>
+        </div>
+
+        <!-- Banned User Message -->
+        <div id="banned-message" class="banned-message" style="display: none;">
+            <i class="fas fa-ban"></i>
+            <h2>Account Banned</h2>
+            <p>Your account has been suspended due to violation of our terms of service.</p>
+            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">
+                If you believe this is a mistake, please contact support.
+            </p>
+        </div>
+
+        <!-- Main App Content (shown only in Telegram for non-banned users) -->
+        <div id="telegram-app-content" style="display: none;">
+            <header class="app-header">
+                <div class="header-top">
+                    <div class="app-title">
+                        <span style="color: var(--christmas-red);">🎄</span> Byte Bomber <span style="color: var(--christmas-green);">🎅</span>
+                    </div>
+                    <button class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-snowflake"></i>
+                    </button>
+                </div>
+                
+                <!-- Updated Glass Profile Card -->
+                <div class="profile-card-glass">
+                    <img id="user-photo" src="https://via.placeholder.com/70" alt="User">
+                    <div class="user-info-glass">
+                        <h1 id="user-name">Loading...</h1>
+                        
+                        <div class="user-id-container" onclick="copyUserId()">
+                            <span class="user-id-label">ID:</span>
+                            <span class="user-id-value" id="user-id-display">0</span>
+                            <i class="fas fa-copy copy-icon"></i>
+                        </div>
+                        
+                        <div id="user-balance-container">
+                            <i class="fas fa-gem christmas-glow"></i>
+                            <span id="user-balance" class="christmas-pulse">0</span>
+                            <span>💎 Atoma</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Free OTPs Status -->
+                <div class="free-otps-status">
+                    <i class="fas fa-bolt free-otps-icon"></i>
+                    <div class="free-otps-text">
+                        Free OTPs: <span class="free-otps-count" id="free-otps-left">0</span> of 
+                        <span class="free-otps-total" id="free-otps-total">100</span> available
+                    </div>
+                </div>
+            </header>
+            
+            <main id="main-content">
+                <!-- Home Page -->
+                <div id="home-page" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>🎄 Today's OTPs</h3>
+                            <p id="daily-otps-sent">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>📈 Total OTPs</h3>
+                            <p id="total-otps-sent">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>🎁 Referrals</h3>
+                            <p id="referral-count">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>🎯 Success Rate</h3>
+                            <p id="success-rate">0%</p>
+                        </div>
+                    </div>
+                    
+                    <div id="insufficient-balance-message" class="insufficient-balance" style="display: none;">
+                        <h3>💎 Insufficient Balance</h3>
+                        <p>You don't have enough Atoma to complete this operation.</p>
+                        <p><strong>Ways to earn more Atoma:</strong></p>
+                        <ul style="text-align: left; margin: 18px 0; padding-left: 25px;">
+                            <li>🎁 Invite friends using your referral link</li>
+                            <li>🎄 Come back tomorrow for free OTPs</li>
+                            <li>🌟 Complete bonus tasks (coming soon)</li>
+                        </ul>
+                        <p>Check the Balance page for your referral link!</p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-rocket"></i>
+                            OTP Bomber <span style="color: var(--christmas-red);">🎄</span>
+                        </div>
+                        <div class="info-box">
+                            <p>📱 <strong>Phone Format:</strong> 07xxxxxxxx or +937xxxxxxxx</p>
+                            <p>🎁 <strong>Free Limit:</strong> <span id="daily-limit-display">100</span> OTPs per 24 hours</p>
+                            <p>💎 <strong>Premium:</strong> 10 OTPs = 1 Atoma (unlimited)</p>
+                            <p>⏱️ <strong>Delay:</strong> 0.05-3 seconds between requests</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">📱 Phone Number</label>
+                            <input type="text" id="phone" placeholder="07xxxxxxxx or +937xxxxxxxx" maxlength="12">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="amount">🔢 Number of OTPs (1-1000)</label>
+                            <input type="number" id="amount" min="1" max="1000" value="10">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="delay">⏱️ Delay Between Requests (0.05-3 seconds)</label>
+                            <input type="number" id="delay" min="0.05" max="3" step="0.05" value="0.5">
+                        </div>
+                        
+                        <button id="send-btn" class="btn">
+                            <i class="fas fa-bomb"></i>
+                            Start Byte Bombing <span style="color: var(--christmas-gold);">🎄</span>
+                        </button>
+                        
+                        <div class="error" id="error-message"></div>
+                        <div class="success" id="success-message"></div>
+                        
+                        <div class="retry-container" id="retry-container">
+                            <p>Connection failed. Would you like to retry?</p>
+                            <button class="retry-btn" id="retry-btn">
+                                <i class="fas fa-redo"></i>
+                                Retry Now
+                            </button>
+                            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.8;">
+                                Attempt <span id="retry-count">1</span> of 3
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container" id="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <div style="text-align: center; margin-top: 15px;">
+                            <span id="progress-text">Processing...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="results" id="results">
+                        <h2 class="section-title">📊 Results</h2>
+                        
+                        <div class="summary" id="summary">
+                            <h3>📈 Summary</h3>
+                            <div class="success-count" id="success-count">0</div>
+                            <p>successful OTPs out of <span id="total-count">0</span></p>
+                            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--glass-border);">
+                                <p><strong>Cost:</strong> <span id="operation-cost">0</span> 💎 Atoma</p>
+                                <p><strong>Operation ID:</strong> <span id="operation-id">0</span></p>
+                                <p><strong>Time:</strong> <span id="operation-time">Just now</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- History Page -->
+                <div id="history-page" class="page">
+                    <h2 class="section-title">
+                        <i class="fas fa-history"></i>
+                        Request History
+                    </h2>
+                    <div id="history-list"></div>
+                </div>
+                
+                <!-- Balance Page -->
+                <div id="balance-page" class="page">
+                    <div class="wallet-card">
+                        <div class="wallet-title">Your Atoma Balance</div>
+                        <div class="wallet-balance"><span id="balance-amount">0</span> 💎</div>
+                        <small>1 💎 = 10 OTP requests</small>
+                    </div>
+                    
+                    <div class="referral-card">
+                        <h3>🎁 Invite Friends & Earn</h3>
+                        <p>Share your referral link and earn <strong id="referral-bonus">5</strong> 💎 Atoma for each friend who joins!</p>
+                        <div id="referral-section" style="margin-top: 20px;"></div>
+                    </div>
+                    
+                    <div class="transfer-section">
+                        <h3>💸 Transfer Atoma</h3>
+                        <div class="info-box" style="margin-bottom: 20px;">
+                            <p>💰 <strong>Transaction Fee:</strong> 0.1 💎 per transfer</p>
+                            <p>📊 <strong>Minimum Transfer:</strong> 10 💎</p>
+                            <p>⏱️ <strong>Confirmation:</strong> Press and hold button for 5 seconds</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="transfer-username">Receiver Username or ID</label>
+                            <input type="text" id="transfer-username" placeholder="@username or User ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="transfer-amount">Amount (💎)</label>
+                            <input type="number" id="transfer-amount" min="10" step="0.1" placeholder="10.0">
+                        </div>
+                        
+                        <div class="fee-info">
+                            <span class="fee-label">Transaction Fee:</span>
+                            <span class="fee-value">0.1 💎</span>
+                        </div>
+                        
+                        <div class="fee-info">
+                            <span class="fee-label">Total Cost:</span>
+                            <span class="fee-value" id="total-transfer-cost">0.0 💎</span>
+                        </div>
+                        
+                        <div class="transfer-instruction">
+                            <i class="fas fa-info-circle"></i>
+                            Press and hold the button for 5 seconds to confirm
+                        </div>
+                        
+                        <button class="confirm-transfer-btn" id="transfer-btn">
+                            <i class="fas fa-hand-pointer"></i>
+                            <span id="transfer-btn-text">Press & Hold to Confirm</span>
+                            <span id="transfer-timer" style="display: none;">(5s)</span>
+                        </button>
+                        <div class="error" id="transfer-error"></div>
+                        <div class="success" id="transfer-success"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-chart-line"></i>
+                            Usage Statistics
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Free Used</h3>
+                                <p id="free-used">0/<span id="daily-limit-value">100</span></p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Paid Used</h3>
+                                <p id="paid-used">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notifications Page -->
+                <div id="notifications-page" class="page">
+                    <h2 class="section-title">
+                        <i class="fas fa-bell"></i>
+                        Notifications
+                        <span class="notification-badge" id="unread-count" style="display: none;">0</span>
+                    </h2>
+                    <div id="notifications-list"></div>
+                    <div class="empty-state" id="no-notifications">
+                        <i class="fas fa-bell-slash"></i>
+                        <p>No notifications yet</p>
+                    </div>
+                </div>
+                
+                <!-- Admin Page -->
+                <div id="admin-page" class="page">
+                    <h2 class="section-title">
+                        <i class="fas fa-shield-alt"></i>
+                        Admin Panel <span style="color: var(--christmas-red);">🎄</span>
+                    </h2>
+                    
+                    <div class="admin-section">
+                        <h3>📊 System Stats</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Total Users</h3>
+                                <p id="admin-total-users">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Active Today</h3>
+                                <p id="admin-active-today">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total OTPs</h3>
+                                <p id="admin-total-otps">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Revenue</h3>
+                                <p id="admin-revenue">0 💎</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total Balance</h3>
+                                <p id="admin-total-balance">0 💎</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Today Revenue</h3>
+                                <p id="admin-today-revenue">0 💎</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mass Actions -->
+                    <div class="admin-section">
+                        <h3>🎁 Mass Actions</h3>
+                        <div class="mass-actions">
+                            <div class="mass-action-card">
+                                <div class="mass-action-title">
+                                    <i class="fas fa-gift"></i>
+                                    Gift to All Users
+                                </div>
+                                <div class="mass-action-input">
+                                    <input type="number" id="gift-all-amount" placeholder="Amount (💎)" min="0.1" step="0.1">
+                                    <button class="btn btn-success" id="admin-gift-all">
+                                        <i class="fas fa-gift"></i>
+                                        Gift
+                                    </button>
+                                </div>
+                                <small style="color: var(--text-tertiary);">Will gift Atoma to all non-banned users</small>
+                            </div>
+                            
+                            <div class="mass-action-card">
+                                <div class="mass-action-title">
+                                    <i class="fas fa-cut"></i>
+                                    Cut from All Users
+                                </div>
+                                <div class="mass-action-input">
+                                    <input type="number" id="cut-all-amount" placeholder="Amount (💎)" min="0.1" step="0.1">
+                                    <button class="btn btn-danger" id="admin-cut-all">
+                                        <i class="fas fa-cut"></i>
+                                        Cut
+                                    </button>
+                                </div>
+                                <small style="color: var(--text-tertiary);">Will cut from users who have sufficient balance</small>
+                            </div>
+                            
+                            <div class="mass-action-card">
+                                <div class="mass-action-title">
+                                    <i class="fas fa-bullhorn"></i>
+                                    Send Message to All
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="admin-message-title" placeholder="Message Title">
+                                </div>
+                                <div class="form-group">
+                                    <textarea id="admin-message-content" placeholder="Message Content" rows="3" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.08); color: var(--text-primary); font-family: var(--font-family);"></textarea>
+                                </div>
+                                <button class="btn btn-purple" id="admin-send-message">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Send to All
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-section">
+                        <h3>👥 User Management</h3>
+                        <div class="admin-controls">
+                            <input type="text" id="admin-user-id" placeholder="User ID or @username">
+                            <input type="number" id="admin-balance-amount" placeholder="Amount" value="10" step="0.1">
+                        </div>
+                        <div class="admin-controls">
+                            <button class="btn btn-success" id="admin-add-balance">Add Balance</button>
+                            <button class="btn btn-danger" id="admin-remove-balance">Remove Balance</button>
+                            <button class="btn btn-warning" id="admin-ban-user">Ban User</button>
+                            <button class="btn" id="admin-unban-user">Unban User</button>
+                        </div>
+                        <div id="admin-users-list" class="user-list"></div>
+                    </div>
+                    
+                    <div class="admin-section">
+                        <h3>⚙️ System Settings</h3>
+                        <div class="card">
+                            <div class="form-group">
+                                <label for="admin-otp-price">💎 OTP Price (10 OTPs cost)</label>
+                                <input type="number" id="admin-otp-price" value="1" min="0.1" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-referral-bonus">🎁 Referral Bonus (Atoma)</label>
+                                <input type="number" id="admin-referral-bonus" value="5" min="1" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-daily-limit">📅 Daily Free Limit</label>
+                                <input type="number" id="admin-daily-limit" value="100" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-transfer-fee">💸 Transfer Fee (Atoma)</label>
+                                <input type="number" id="admin-transfer-fee" value="0.1" min="0" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-min-transfer">💰 Minimum Transfer (Atoma)</label>
+                                <input type="number" id="admin-min-transfer" value="10" min="1" step="0.1">
+                            </div>
+                            <button class="btn" id="admin-save-settings">Save Settings</button>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-section">
+                        <h3>📋 Operations Log</h3>
+                        <div class="filter-controls">
+                            <select id="log-action-filter" class="filter-select">
+                                <option value="">All Actions</option>
+                                <option value="send_otp">OTP Requests</option>
+                                <option value="transfer">Transfers</option>
+                                <option value="admin_action">Admin Actions</option>
+                                <option value="referral_bonus">Referrals</option>
+                                <option value="gift_to_all">Gift to All</option>
+                                <option value="cut_from_all">Cut from All</option>
+                                <option value="send_to_all">Send to All</option>
+                            </select>
+                            <select id="log-user-filter" class="filter-select">
+                                <option value="">All Users</option>
+                            </select>
+                            <input type="date" id="log-date-filter" class="filter-select">
+                            <button class="btn" id="log-apply-filter">Apply</button>
+                            <button class="btn btn-warning" id="log-clear-filter">Clear</button>
+                        </div>
+                        <div id="admin-operations-list"></div>
+                    </div>
+                </div>
+            </main>
+            
+            <nav class="bottom-nav">
+                <button class="nav-btn active" data-page="home-page">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" data-page="history-page">
+                    <i class="fas fa-history"></i>
+                    <span>History</span>
+                </button>
+                <button class="nav-btn" data-page="balance-page">
+                    <i class="fas fa-wallet"></i>
+                    <span>Balance</span>
+                </button>
+                <button class="nav-btn" data-page="notifications-page">
+                    <i class="fas fa-bell"></i>
+                    <span>Alerts</span>
+                    <span class="notification-badge" id="nav-unread-count" style="display: none;">0</span>
+                </button>
+                <button class="nav-btn" data-page="admin-page">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Admin</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Backend URL Configuration - Always points to bytebomber.free.nf
+        const BACKEND_BASE_URL = 'https://bytebomber.free.nf';
+        const BACKEND_API_URL = `${BACKEND_BASE_URL}/otp.php`;
+        
+        const tg = window.Telegram.WebApp;
+        let userData = {};
+        let isAdmin = false;
+        let isBanned = false;
+        let retryCount = 0;
+        const MAX_RETRIES = 3;
+        let isOnline = true;
+        let authToken = '';
+        let transferConfirmationTimer = null;
+        let transferConfirmationSeconds = 0;
+        const TRANSFER_CONFIRMATION_TIME = 5; // 5 seconds
+        
+        // Enhanced snow effect with different sizes, shapes, and speeds
+        function createSnow() {
+            const snowflakes = document.querySelector('.snowflakes');
+            const snowflakeCount = 80; // Increased count for more density
+            
+            // Different snowflake types
+            const snowflakeTypes = [
+                { class: 'snowflake-small snowflake-1', speed: 'fast' },
+                { class: 'snowflake-medium snowflake-2', speed: 'normal' },
+                { class: 'snowflake-large snowflake-3', speed: 'slow' },
+                { class: 'snowflake-medium snowflake-4 snowflake-sway', speed: 'normal' },
+                { class: 'snowflake-small snowflake-5 snowflake-fast', speed: 'very-fast' },
+                { class: 'snowflake-large snowflake-6 snowflake-slow snowflake-sway', speed: 'very-slow' },
+                { class: 'snowflake-medium snowflake-7', speed: 'normal' }
+            ];
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                
+                // Randomly select snowflake type
+                const type = snowflakeTypes[Math.floor(Math.random() * snowflakeTypes.length)];
+                snowflake.className = `snowflake ${type.class}`;
+                
+                // Random position
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                
+                // Random animation duration based on type
+                let duration;
+                switch(type.speed) {
+                    case 'very-fast': duration = 6 + Math.random() * 3; break;
+                    case 'fast': duration = 9 + Math.random() * 4; break;
+                    case 'normal': duration = 12 + Math.random() * 5; break;
+                    case 'slow': duration = 18 + Math.random() * 6; break;
+                    case 'very-slow': duration = 24 + Math.random() * 8; break;
+                    default: duration = 12 + Math.random() * 5;
+                }
+                snowflake.style.animationDuration = duration + 's';
+                
+                // Random delay
+                snowflake.style.animationDelay = Math.random() * 10 + 's';
+                
+                // Random opacity
+                snowflake.style.opacity = Math.random() * 0.6 + 0.3;
+                
+                // Random blur effect for some snowflakes
+                if (Math.random() > 0.7) {
+                    snowflake.style.filter = `blur(${Math.random() * 2}px)`;
+                }
+                
+                snowflakes.appendChild(snowflake);
+            }
+        }
+        
+        // Enhanced Christmas decorations
+        function createChristmasDecorations() {
+            const decorations = [
+                { icon: 'fa-holly-berry', class: 'holly', count: 4 },
+                { icon: 'fa-bell', class: 'bell', count: 4 },
+                { icon: 'fa-gift', class: 'gift', count: 5 },
+                { icon: 'fa-star', class: 'star', count: 3 },
+                { icon: 'fa-tree', class: 'tree', count: 3 },
+                { icon: 'fa-snowman', class: 'snowman', count: 3 },
+                { icon: 'fa-reindeer', class: 'reindeer', count: 2 },
+                { icon: 'fa-candle', class: 'candle', count: 3 }
+            ];
+            
+            decorations.forEach(type => {
+                for (let i = 0; i < type.count; i++) {
+                    const dec = document.createElement('div');
+                    dec.className = 'christmas-decoration';
+                    
+                    // Random positioning with boundaries
+                    dec.style.top = Math.random() * 85 + 5 + '%';
+                    dec.style.left = Math.random() * 85 + 5 + '%';
+                    dec.style.opacity = Math.random() * 0.4 + 0.3;
+                    
+                    // Random size variation
+                    const sizeMultiplier = 0.8 + Math.random() * 0.4;
+                    
+                    const icon = document.createElement('i');
+                    icon.className = `fas ${type.icon} ${type.class}`;
+                    
+                    // Set size based on type
+                    let baseSize;
+                    switch(type.icon) {
+                        case 'fa-tree': baseSize = 40; break;
+                        case 'fa-star': baseSize = 36; break;
+                        case 'fa-reindeer': baseSize = 32; break;
+                        case 'fa-snowman': baseSize = 34; break;
+                        case 'fa-gift': baseSize = 30; break;
+                        case 'fa-bell': baseSize = 28; break;
+                        case 'fa-holly-berry': baseSize = 32; break;
+                        case 'fa-candle': baseSize = 26; break;
+                        default: baseSize = 30;
+                    }
+                    
+                    icon.style.fontSize = (baseSize * sizeMultiplier) + 'px';
+                    
+                    // Set colors with random variations
+                    switch(type.icon) {
+                        case 'fa-holly-berry':
+                            icon.style.color = `hsl(${120 + Math.random() * 10}, ${70 + Math.random() * 20}%, ${50 + Math.random() * 10}%)`;
+                            break;
+                        case 'fa-bell':
+                            icon.style.color = `hsl(${50 + Math.random() * 10}, ${90 + Math.random() * 10}%, ${50 + Math.random() * 10}%)`;
+                            break;
+                        case 'fa-gift':
+                            icon.style.color = `hsl(${0 + Math.random() * 10}, ${90 + Math.random() * 10}%, ${50 + Math.random() * 10}%)`;
+                            break;
+                        case 'fa-star':
+                            icon.style.color = `hsl(${50 + Math.random() * 10}, ${90 + Math.random() * 10}%, ${50 + Math.random() * 10}%)`;
+                            break;
+                        case 'fa-tree':
+                            icon.style.color = `hsl(${120 + Math.random() * 10}, ${70 + Math.random() * 20}%, ${40 + Math.random() * 10}%)`;
+                            break;
+                        case 'fa-snowman':
+                            icon.style.color = `hsl(0, 0%, ${90 + Math.random() * 10}%)`;
+                            break;
+                        case 'fa-reindeer':
+                            icon.style.color = `hsl(${30 + Math.random() * 10}, ${60 + Math.random() * 20}%, ${30 + Math.random() * 10}%)`;
+                            break;
+                        case 'fa-candle':
+                            icon.style.color = `hsl(${30 + Math.random() * 10}, ${90 + Math.random() * 10}%, ${50 + Math.random() * 10}%)`;
+                            break;
+                    }
+                    
+                    // Random animation delay
+                    const animationDelay = Math.random() * 5;
+                    icon.style.animationDelay = animationDelay + 's';
+                    
+                    // Random animation duration variation
+                    const animationDuration = (type.class === 'star' ? 4 : type.class === 'bell' ? 2 : 3) * (0.8 + Math.random() * 0.4);
+                    icon.style.animationDuration = animationDuration + 's';
+                    
+                    dec.appendChild(icon);
+                    document.body.appendChild(dec);
+                }
+            });
+        }
+        
+        // Check if running in Telegram
+        if (!tg.initData) {
+            createSnow();
+            createChristmasDecorations();
+            document.getElementById('app-loader').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            document.getElementById('telegram-only-message').style.display = 'block';
+            return;
+        }
+
+        const initApp = async () => {
+            tg.ready();
+            tg.expand();
+            
+            // Create enhanced visual effects
+            createSnow();
+            createChristmasDecorations();
+            
+            const tgUser = tg.initDataUnsafe.user;
+            if (!tgUser || !tgUser.id) {
+                showTelegramOnlyMessage();
+                return;
+            }
+
+            try {
+                // Get start parameter for referral
+                const startParam = tg.initDataUnsafe.start_param;
+                
+                // Initialize user data - USING FIXED BACKEND URL
+                const data = await fetchWithRetry(`${BACKEND_API_URL}?action=init`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Telegram-Init-Data': tg.initData
+                    },
+                    body: JSON.stringify({
+                        tg_user: tgUser,
+                        start_param: startParam
+                    })
+                });
+                
+                if (data.error) {
+                    tg.showAlert("Error: " + data.error);
+                    return;
+                }
+                
+                userData = data.user;
+                isAdmin = data.is_admin || false;
+                isBanned = data.user.banned === 1;
+                authToken = data.auth_token || '';
+                
+                // Show welcome message for referrals
+                if (startParam && data.referral_bonus_given) {
+                    tg.showAlert(`🎄 Welcome! You received ${data.referral_bonus} 💎 Atoma as a Christmas referral bonus!`);
+                }
+                
+                // Check if user is banned
+                if (isBanned) {
+                    showBannedMessage();
+                    return;
+                }
+                
+                // Update UI
+                renderUserProfile();
+                setupNavigation();
+                setupEventListeners();
+                
+                // Hide loader and show app
+                document.getElementById('app-loader').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+                document.getElementById('telegram-app-content').style.display = 'block';
+                
+                // Update connection status
+                updateConnectionStatus(true);
+                
+                // Load initial data
+                loadUserStats();
+                loadNotifications();
+                if (isAdmin) {
+                    loadAdminData();
+                }
+                
+                // Start real-time updates
+                startRealTimeUpdates();
+                
+            } catch (error) {
+                console.error("Initialization failed:", error);
+                updateConnectionStatus(false);
+                tg.showAlert("Failed to load app data. Please try again.");
+            }
+        };
+
+        const fetchWithRetry = async (url, options = {}, retries = MAX_RETRIES) => {
+            try {
+                // Add auth headers if we have them
+                if (authToken && userData && userData.id) {
+                    options.headers = {
+                        ...options.headers,
+                        'X-User-ID': userData.id,
+                        'X-Auth-Token': authToken
+                    };
+                }
+                
+                const response = await fetch(url, options);
+                
+                if (response.status === 401) {
+                    // Token expired, try to re-authenticate
+                    if (retries > 0) {
+                        await reauthenticate();
+                        return fetchWithRetry(url, options, retries - 1);
+                    }
+                    throw new Error('Authentication failed');
+                }
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                updateConnectionStatus(true);
+                retryCount = 0;
+                
+                // Check for auth errors in response
+                if (data.error && (data.error.includes('auth') || data.error.includes('Authentication'))) {
+                    if (retries > 0) {
+                        await reauthenticate();
+                        return fetchWithRetry(url, options, retries - 1);
+                    }
+                    throw new Error('Authentication failed: ' + data.error);
+                }
+                
+                return data;
+            } catch (error) {
+                console.error(`Request failed (${retries} retries left):`, error);
+                updateConnectionStatus(false);
+                
+                if (retries > 0) {
+                    retryCount++;
+                    document.getElementById('retry-count').textContent = retries;
+                    document.getElementById('retry-container').style.display = 'block';
+                    
+                    // Wait before retrying (exponential backoff)
+                    await new Promise(resolve => setTimeout(resolve, 1000 * (MAX_RETRIES - retries + 1)));
+                    return fetchWithRetry(url, options, retries - 1);
+                } else {
+                    throw new Error(`Failed after ${MAX_RETRIES} retries: ${error.message}`);
+                }
+            }
+        };
+
+        const reauthenticate = async () => {
+            const tgUser = tg.initDataUnsafe.user;
+            if (!tgUser) return;
+            
+            try {
+                const response = await fetch(`${BACKEND_API_URL}?action=auth`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Telegram-Init-Data': tg.initData
+                    },
+                    body: JSON.stringify({
+                        tg_user: tgUser,
+                        reauth: true
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.auth_token) {
+                        authToken = data.auth_token;
+                        return true;
+                    }
+                }
+            } catch (error) {
+                console.error('Reauthentication failed:', error);
+            }
+            return false;
+        };
+
+        const updateConnectionStatus = (online) => {
+            const statusEl = document.getElementById('connection-status');
+            if (online) {
+                statusEl.className = 'connection-status connection-online';
+                statusEl.innerHTML = '<i class="fas fa-wifi"></i><span>Connected</span>';
+                isOnline = true;
+            } else {
+                statusEl.className = 'connection-status connection-offline';
+                statusEl.innerHTML = '<i class="fas fa-wifi-slash"></i><span>Offline</span>';
+                isOnline = false;
+            }
+            statusEl.style.display = 'flex';
+            
+            // Auto-hide after 3 seconds if online
+            if (online) {
+                setTimeout(() => {
+                    statusEl.style.display = 'none';
+                }, 3000);
+            }
+        };
+
+        const startRealTimeUpdates = () => {
+            // Update user stats every 30 seconds
+            setInterval(() => {
+                if (isOnline) {
+                    loadUserStats();
+                    loadNotifications();
+                    if (document.getElementById('balance-page').classList.contains('active')) {
+                        loadBalanceData();
+                    }
+                    if (isAdmin && document.getElementById('admin-page').classList.contains('active')) {
+                        loadAdminData();
+                    }
+                }
+            }, 30000);
+        };
+
+        const showTelegramOnlyMessage = () => {
+            createSnow();
+            createChristmasDecorations();
+            document.getElementById('app-loader').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            document.getElementById('telegram-only-message').style.display = 'block';
+        };
+
+        const showBannedMessage = () => {
+            document.getElementById('app-loader').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            document.getElementById('banned-message').style.display = 'block';
+        };
+
+        const renderUserProfile = () => {
+            const photoUrl = userData.photo_url || 'https://via.placeholder.com/70';
+            // Add timestamp to prevent caching
+            const timestamp = new Date().getTime();
+            const img = document.getElementById('user-photo');
+            img.src = photoUrl + (photoUrl.includes('?') ? '&' : '?') + 't=' + timestamp;
+            img.classList.add('christmas-glow');
+            
+            document.getElementById('user-name').textContent = 
+                `${userData.first_name || ''} ${userData.last_name || ''}`.trim() || 'User';
+            
+            document.getElementById('user-id-display').textContent = userData.id || '0';
+            
+            // Update user balance
+            const balanceElement = document.getElementById('user-balance');
+            if (balanceElement) {
+                balanceElement.textContent = (userData.balance || 0).toFixed(1);
+            }
+            
+            // Update free OTPs display
+            const dailyLimit = userData.daily_limit || 100;
+            const usedToday = userData.used_today || 0;
+            const freeOTPsLeft = Math.max(0, dailyLimit - usedToday);
+            
+            const freeOTPsLeftElement = document.getElementById('free-otps-left');
+            const freeOTPsTotalElement = document.getElementById('free-otps-total');
+            const dailyLimitDisplayElement = document.getElementById('daily-limit-display');
+            const dailyLimitValueElement = document.getElementById('daily-limit-value');
+            
+            if (freeOTPsLeftElement) freeOTPsLeftElement.textContent = freeOTPsLeft;
+            if (freeOTPsTotalElement) freeOTPsTotalElement.textContent = dailyLimit;
+            if (dailyLimitDisplayElement) dailyLimitDisplayElement.textContent = dailyLimit;
+            if (dailyLimitValueElement) dailyLimitValueElement.textContent = dailyLimit;
+            
+            // Hide admin page if not admin
+            if (!isAdmin) {
+                const adminBtn = document.querySelector('[data-page="admin-page"]');
+                if (adminBtn) adminBtn.style.display = 'none';
+            }
+        };
+
+        const copyUserId = () => {
+            const userId = userData.id;
+            navigator.clipboard.writeText(userId.toString()).then(() => {
+                tg.showAlert('🎄 User ID copied to clipboard!');
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = userId;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                tg.showAlert('🎄 User ID copied to clipboard!');
+            });
+        };
+
+        const setupNavigation = () => {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const pages = document.querySelectorAll('.page');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const pageId = button.dataset.page;
+                    
+                    // Hide all pages
+                    pages.forEach(page => page.classList.remove('active'));
+                    // Show selected page
+                    document.getElementById(pageId).classList.add('active');
+                    
+                    // Update active nav button
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Load page-specific data
+                    if (pageId === 'history-page') {
+                        loadHistory();
+                    } else if (pageId === 'balance-page') {
+                        loadBalanceData();
+                    } else if (pageId === 'notifications-page') {
+                        loadNotifications();
+                    } else if (pageId === 'admin-page' && isAdmin) {
+                        loadAdminData();
+                    }
+                });
+            });
+        };
+
+        const setupEventListeners = () => {
+            // OTP Sending
+            document.getElementById('send-btn').addEventListener('click', startBombing);
+            
+            // Retry button
+            document.getElementById('retry-btn').addEventListener('click', () => {
+                document.getElementById('retry-container').style.display = 'none';
+                startBombing();
+            });
+            
+            // Phone number format conversion
+            document.getElementById('phone').addEventListener('input', function(e) {
+                let value = e.target.value;
+                // Convert +93 to 07 format
+                if (value.startsWith('+93') && value.length > 3) {
+                    value = '0' + value.substring(3);
+                    e.target.value = value;
+                }
+            });
+            
+            // Transfer functionality
+            document.getElementById('transfer-amount').addEventListener('input', updateTransferCost);
+            document.getElementById('transfer-btn').addEventListener('mousedown', startTransferConfirmation);
+            document.getElementById('transfer-btn').addEventListener('mouseup', cancelTransferConfirmation);
+            document.getElementById('transfer-btn').addEventListener('mouseleave', cancelTransferConfirmation);
+            document.getElementById('transfer-btn').addEventListener('touchstart', startTransferConfirmation);
+            document.getElementById('transfer-btn').addEventListener('touchend', cancelTransferConfirmation);
+            document.getElementById('transfer-btn').addEventListener('touchcancel', cancelTransferConfirmation);
+            
+            // Admin functionality
+            if (isAdmin) {
+                document.getElementById('admin-add-balance').addEventListener('click', adminAddBalance);
+                document.getElementById('admin-remove-balance').addEventListener('click', adminRemoveBalance);
+                document.getElementById('admin-ban-user').addEventListener('click', adminBanUser);
+                document.getElementById('admin-unban-user').addEventListener('click', adminUnbanUser);
+                document.getElementById('admin-save-settings').addEventListener('click', adminSaveSettings);
+                document.getElementById('admin-gift-all').addEventListener('click', adminGiftToAll);
+                document.getElementById('admin-cut-all').addEventListener('click', adminCutFromAll);
+                document.getElementById('admin-send-message').addEventListener('click', adminSendMessage);
+                document.getElementById('log-apply-filter').addEventListener('click', applyLogFilter);
+                document.getElementById('log-clear-filter').addEventListener('click', clearLogFilter);
+            }
+            
+            // Theme toggle
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                const isDark = document.body.classList.contains('dark-theme');
+                document.body.classList.toggle('dark-theme', !isDark);
+                document.body.classList.toggle('light-theme', isDark);
+            });
+        };
+
+        const startBombing = async () => {
+            let phone = document.getElementById('phone').value.trim();
+            const amount = parseInt(document.getElementById('amount').value);
+            const delay = parseFloat(document.getElementById('delay').value);
+            
+            // Convert phone format if needed
+            phone = convertPhoneFormat(phone);
+            
+            // Validation
+            if (!validatePhone(phone)) {
+                showError('Invalid phone number format. Must be 10 digits starting with 07');
+                return;
+            }
+            
+            if (isNaN(amount) || amount < 1 || amount > 1000) {
+                showError('Please enter a valid number of OTPs (1-1000)');
+                return;
+            }
+            
+            if (isNaN(delay) || delay < 0.05 || delay > 3) {
+                showError('Please enter a valid delay (0.05-3 seconds)');
+                return;
+            }
+            
+            // Check limits and balance
+            const dailyLimit = userData.daily_limit || 100;
+            const freeOTPsLeft = Math.max(0, dailyLimit - (userData.used_today || 0));
+            const paidOTPsNeeded = Math.max(0, amount - freeOTPsLeft);
+            const otpPrice = parseFloat(userData.otp_price || 1);
+            // Calculate exact cost (0.1 Atoma per OTP)
+            const cost = (paidOTPsNeeded * otpPrice) / 10;
+            
+            if (paidOTPsNeeded > 0 && userData.balance < cost) {
+                showInsufficientBalance();
+                return;
+            }
+            
+            // Hide insufficient balance message if shown
+            document.getElementById('insufficient-balance-message').style.display = 'none';
+            document.getElementById('retry-container').style.display = 'none';
+            
+            // Disable UI and show progress
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-snowflake fa-spin"></i> Sending Christmas OTPs...';
+            
+            document.getElementById('progress-container').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            
+            // Add Christmas effect to progress
+            const progressBar = document.getElementById('progress');
+            progressBar.style.background = 'linear-gradient(90deg, var(--christmas-red) 0%, var(--christmas-green) 100%)';
+            
+            try {
+                const data = await fetchWithRetry(`${BACKEND_API_URL}?action=send_otp`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        phone: phone,
+                        amount: amount,
+                        delay: delay
+                    })
+                });
+                
+                if (data.error) {
+                    showError(data.error);
+                    return;
+                }
+                
+                // Update user data
+                userData.balance = data.user_balance;
+                userData.used_today = data.used_today;
+                renderUserProfile();
+                
+                // Show results with Christmas theme
+                showResults(data);
+                
+                // Christmas success effect
+                const successElement = document.getElementById('success-message');
+                successElement.innerHTML = `<i class="fas fa-snowflake"></i> ${amount} Christmas OTPs sent successfully! 🎄`;
+                successElement.style.display = 'block';
+                
+            } catch (error) {
+                showError('Network error: ' + error.message);
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fas fa-bomb"></i> Start Byte Bombing <span style="color: var(--christmas-gold);">🎄</span>';
+            }
+        };
+
+        const updateTransferCost = () => {
+            const amount = parseFloat(document.getElementById('transfer-amount').value) || 0;
+            const fee = 0.1; // Fixed fee for now
+            const totalCost = amount + fee;
+            
+            const totalTransferCostElement = document.getElementById('total-transfer-cost');
+            if (totalTransferCostElement) {
+                totalTransferCostElement.textContent = totalCost.toFixed(1) + ' 💎';
+            }
+        };
+
+        const startTransferConfirmation = (e) => {
+            e.preventDefault();
+            
+            const receiver = document.getElementById('transfer-username').value.trim();
+            const amount = parseFloat(document.getElementById('transfer-amount').value);
+            const minTransfer = 10;
+            
+            if (!receiver || isNaN(amount) || amount < minTransfer) {
+                showTransferError(`Please enter valid receiver and amount (minimum ${minTransfer} 💎)`);
+                return;
+            }
+            
+            const transferBtn = document.getElementById('transfer-btn');
+            const transferBtnText = document.getElementById('transfer-btn-text');
+            const transferTimer = document.getElementById('transfer-timer');
+            
+            // Start confirmation timer
+            transferConfirmationSeconds = TRANSFER_CONFIRMATION_TIME;
+            transferBtn.disabled = false;
+            transferBtn.classList.add('confirming');
+            transferTimer.style.display = 'inline';
+            transferBtnText.textContent = 'Hold to confirm';
+            transferTimer.textContent = `(${transferConfirmationSeconds}s)`;
+            
+            transferConfirmationTimer = setInterval(() => {
+                transferConfirmationSeconds--;
+                transferTimer.textContent = `(${transferConfirmationSeconds}s)`;
+                
+                if (transferConfirmationSeconds <= 0) {
+                    clearInterval(transferConfirmationTimer);
+                    transferBtn.classList.remove('confirming');
+                    transferTimer.style.display = 'none';
+                    transferBtnText.textContent = 'Processing...';
+                    
+                    // Execute transfer
+                    executeTransfer();
+                }
+            }, 1000);
+        };
+
+        const cancelTransferConfirmation = () => {
+            if (transferConfirmationTimer) {
+                clearInterval(transferConfirmationTimer);
+                transferConfirmationTimer = null;
+                
+                const transferBtn = document.getElementById('transfer-btn');
+                const transferBtnText = document.getElementById('transfer-btn-text');
+                const transferTimer = document.getElementById('transfer-timer');
+                
+                transferBtn.classList.remove('confirming');
+                transferTimer.style.display = 'none';
+                transferBtnText.textContent = 'Press & Hold to Confirm';
+                transferBtn.disabled = false;
+            }
+        };
+
+        const executeTransfer = async () => {
+            const receiver = document.getElementById('transfer-username').value.trim();
+            const amount = parseFloat(document.getElementById('transfer-amount').value);
+            
+            // Show confirmation dialog
+            showTransferConfirmationDialog(receiver, amount, () => {
+                // User confirmed, proceed with transfer
+                performTransfer(receiver, amount);
+            });
+        };
+
+        const showTransferConfirmationDialog = (receiver, amount, onConfirm) => {
+            const confirmationBody = document.getElementById('confirmation-body');
+            const totalCost = amount + 0.1; // Include fee
+            
+            confirmationBody.innerHTML = `
+                <div class="confirmation-title">🎄 Confirm Transfer</div>
+                <div class="confirmation-message">
+                    You are about to transfer ${amount} 💎 to ${receiver}
+                </div>
+                <div class="confirmation-amount">${amount} 💎</div>
+                <div style="text-align: center; margin: 15px 0;">
+                    <div style="color: var(--text-tertiary); font-size: 0.9rem;">
+                        Transaction Fee: 0.1 💎
+                    </div>
+                    <div style="color: var(--text-primary); font-size: 1rem; font-weight: 600; margin-top: 5px;">
+                        Total Cost: ${totalCost.toFixed(1)} 💎
+                    </div>
+                </div>
+                <div class="confirmation-buttons">
+                    <button class="btn btn-danger" id="confirm-cancel">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button class="btn btn-success" id="confirm-transfer">
+                        <i class="fas fa-check"></i>
+                        Confirm
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('confirmation-dialog').style.display = 'flex';
+            
+            document.getElementById('confirm-cancel').addEventListener('click', () => {
+                document.getElementById('confirmation-dialog').style.display = 'none';
+                resetTransferButton();
+            });
+            
+            document.getElementById('confirm-transfer').addEventListener('click', () => {
+                document.getElementById('confirmation-dialog').style.display = 'none';
+                onConfirm();
+            });
+        };
+
+        const performTransfer = async (receiver, amount) => {
+            try {
+                const data = await fetchWithRetry(`${BACKEND_API_URL}?action=transfer`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        receiver: receiver,
+                        amount: amount,
+                        confirmation: true
+                    })
+                });
+                
+                if (data.error) {
+                    showTransferError(data.error);
+                    resetTransferButton();
+                    return;
+                }
+                
+                // Update user data
+                userData.balance = data.sender_balance;
+                renderUserProfile();
+                
+                // Show success
+                showTransferSuccess(`🎄 Successfully sent ${amount} 💎 to ${data.receiver_name}`);
+                
+                // Clear form
+                document.getElementById('transfer-username').value = '';
+                document.getElementById('transfer-amount').value = '';
+                updateTransferCost(); // Reset total cost display
+                
+                // Reset button
+                resetTransferButton();
+                
+                // Load notifications to show the transfer
+                loadNotifications();
+                
+            } catch (error) {
+                showTransferError('Transfer failed: ' + error.message);
+                resetTransferButton();
+            }
+        };
+
+        const resetTransferButton = () => {
+            const transferBtn = document.getElementById('transfer-btn');
+            const transferBtnText = document.getElementById('transfer-btn-text');
+            const transferTimer = document.getElementById('transfer-timer');
+            
+            transferBtn.disabled = false;
+            transferBtn.classList.remove('confirming');
+            transferTimer.style.display = 'none';
+            transferBtnText.textContent = 'Press & Hold to Confirm';
+        };
+
+        const convertPhoneFormat = (phone) => {
+            // Remove any non-digit characters
+            let cleaned = phone.replace(/\D/g, '');
+            
+            // Convert +93 to 07 format
+            if (cleaned.startsWith('93') && cleaned.length === 10) {
+                cleaned = '0' + cleaned.substring(2);
+            }
+            
+            return cleaned;
+        };
+
+        const validatePhone = (phone) => {
+            const cleaned = phone.replace(/\D/g, '');
+            return cleaned.startsWith('07') && cleaned.length === 10;
+        };
+
+        const showInsufficientBalance = () => {
+            const insufficientBalanceElement = document.getElementById('insufficient-balance-message');
+            if (insufficientBalanceElement) {
+                insufficientBalanceElement.style.display = 'block';
+                // Scroll to the message
+                insufficientBalanceElement.scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            }
+        };
+
+        const showResults = (data) => {
+            document.getElementById('progress-container').style.display = 'none';
+            const resultsElement = document.getElementById('results');
+            if (resultsElement) {
+                resultsElement.style.display = 'block';
+            }
+            
+            const successCountElement = document.getElementById('success-count');
+            const totalCountElement = document.getElementById('total-count');
+            const operationCostElement = document.getElementById('operation-cost');
+            const operationIdElement = document.getElementById('operation-id');
+            const operationTimeElement = document.getElementById('operation-time');
+            
+            if (successCountElement) successCountElement.textContent = data.summary.successful;
+            if (totalCountElement) totalCountElement.textContent = data.summary.total;
+            if (operationCostElement) operationCostElement.textContent = data.summary.cost.toFixed(1);
+            if (operationIdElement) operationIdElement.textContent = data.operation_number;
+            if (operationTimeElement) operationTimeElement.textContent = 'Just now';
+            
+            // Update stats
+            loadUserStats();
+        };
+
+        const showError = (message) => {
+            const errorEl = document.getElementById('error-message');
+            if (errorEl) {
+                errorEl.innerHTML = `<i class="fas fa-snowflake"></i> ${message}`;
+                errorEl.style.display = 'block';
+                setTimeout(() => errorEl.style.display = 'none', 5000);
+            }
+        };
+
+        const showTransferError = (message) => {
+            const errorEl = document.getElementById('transfer-error');
+            if (errorEl) {
+                errorEl.innerHTML = `<i class="fas fa-snowflake"></i> ${message}`;
+                errorEl.style.display = 'block';
+                setTimeout(() => errorEl.style.display = 'none', 5000);
+            }
+        };
+
+        const showTransferSuccess = (message) => {
+            const successEl = document.getElementById('transfer-success');
+            if (successEl) {
+                successEl.innerHTML = `<i class="fas fa-gift"></i> ${message}`;
+                successEl.style.display = 'block';
+                setTimeout(() => successEl.style.display = 'none', 5000);
+            }
+        };
+
+        const loadUserStats = async () => {
+            try {
+                const data = await fetchWithRetry(`${BACKEND_API_URL}?action=user_stats`);
+                
+                const dailyOtpSentElement = document.getElementById('daily-otps-sent');
+                const totalOtpSentElement = document.getElementById('total-otps-sent');
+                const referralCountElement = document.getElementById('referral-count');
+                const successRateElement = document.getElementById('success-rate');
+                
+                if (dailyOtpSentElement) dailyOtpSentElement.textContent = data.used_today || 0;
+                if (totalOtpSentElement) totalOtpSentElement.textContent = data.total_otps || 0;
+                if (referralCountElement) referralCountElement.textContent = data.referrals || 0;
+                if (successRateElement) successRateElement.textContent = data.success_rate || '0%';
+                
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+            }
+        };
+
+        const loadHistory = async () => {
+            try {
+                const data = await fetchWithRetry(`${BACKEND_API_URL}?action=user_history`);
+                
+                const historyList = document.getElementById('history-list');
+                historyList.innerHTML = '';
+                
+                if (!data.history || data.history.length === 0) {
+                    historyList.innerHTML = '<div class="empty-state"><i class="fas fa-history"></i><p>No history found</p></div>';
+                    return;
+                }
+                
+                data.history.forEach(item => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    historyItem.innerHTML = `
+                        <div class="history-details" onclick="showOperationDetails(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                            <p>Operation #${item.operation_id} - ${item.phone} - ${item.amount} OTPs</p>
+                            <small>${formatUserTime(item.timestamp)} - Cost: ${(item.cost || 0).toFixed(1)} 💎</small>
+                        </div>
+                        <span class="history-status status-${item.status}">${item.successful}/${item.amount}</span>
+                    `;
+                    historyList.appendChild(historyItem);
+                });
+                
+            } catch (error) {
+                console.error('Failed to load history:', error);
+            }
+        };
+
+        const loadNotifications = async () => {
+            try {
+                const data = await fetchWithRetry(`${BACKEND_API_URL}?action=notifications`);
+                
+                const notificationsList = document.getElementById('notifications-list');
+                const noNotifications = document.getElementById('no-notifications');
+                
+                if (!data.notifications || data.notifications.length === 0) {
+                    notificationsList.innerHTML = '';
+                    noNotifications.style.display = 'block';
+                    updateNotificationBadge(0);
+                    return;
+                }
+                
+                noNotifications.style.display = 'none';
+                notificationsList.innerHTML = '';
+                
+                let unreadCount = 0;
+                
+                data.notifications.forEach(notification => {
+                    const notificationItem = document.createElement('div');
+                    notificationItem.className = `notification-item ${notification.read ? 'read' : 'unread'}`;
+                    notificationItem.onclick = () => handleNotificationClick(notification, notificationItem);
+                    
+                    const iconClass = notification.type || 'system';
+                    const icon = getNotificationIcon(notification.type);
+                    
+                    // Parse transaction details if available
+                    let txHashHtml = '';
+                    if (notification.tx_hash) {
+                        txHashHtml = `
+                            <div class="tx-hash" onclick="showTransactionDetails('${notification.tx_hash}', event)">
+                                TX: ${notification.tx_hash.substring(0, 8)}...${notification.tx_hash.substring(notification.tx_hash.length - 8)}
+                            </div>
+                        `;
+                    }
+                    
+                    notificationItem.innerHTML = `
+                        <div class="notification-icon-container ${iconClass}">
+                            <i class="fas fa-${icon}"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-header">
+                                <div class="notification-title">${notification.title}</div>
+                                <div class="notification-time">${formatUserTime(notification.timestamp)}</div>
+                            </div>
+                            <div class="notification-message">${notification.message}</div>
+                            ${txHashHtml}
+                            ${!notification.read ? '<div class="notification-status status-new">New</div>' : ''}
+                        </div>
+                    `;
+                    
+                    notificationsList.appendChild(notificationItem);
+                    
+                    if (!notification.read) {
+                        unreadCount++;
+                    }
+                });
+                
+                updateNotificationBadge(unreadCount);
+                
+            } catch (error) {
+                console.error('Failed to load notifications:', error);
+            }
+        };
+
+        const handleNotificationClick = async (notification, element) => {
+            // Mark as read
+            await markNotificationRead(notification.id, element);
+            
+            // Show transaction details if it's a transfer
+            if (notification.tx_hash && (notification.type === 'transfer_sent' || notification.type === 'transfer_received')) {
+                showTransactionDetails(notification.tx_hash);
+            }
+        };
+
+        const markNotificationRead = async (notificationId, element) => {
+            try {
+                await fetchWithRetry(`${BACKEND_API_URL}?action=mark_notification_read`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        notification_id: notificationId
+                    })
+                });
+                
+                element.classList.remove('unread');
+                element.classList.add('read');
+                
+                // Update badge count
+                const currentCount = parseInt(document.getElementById('unread-count').textContent) || 0;
+                updateNotificationBadge(Math.max(0, currentCount - 1));
+                
+            } catch (error) {
+                console.error('Failed to mark notification as read:', error);
+            }
+        };
+
+        const formatUserTime = (timestamp) => {
+            const date = new Date(timestamp * 1000);
+            
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hour = String(date.getHours()).padStart(2, '0');
+            
+            return `${year}-${month}-${day} ${hour}`;
+        };
+
+        const updateNotificationBadge = (count) => {
+            const badge = document.getElementById('unread-count');
+            const navBadge = document.getElementById('nav-unread-count');
+            
+            if (count > 0) {
+                badge.textContent = count > 99 ? '99+' : count;
+                badge.style.display = 'flex';
+                navBadge.textContent = count > 99 ? '99+' : count;
+                navBadge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+                navBadge.style.display = 'none';
+            }
+        };
+
+        const getNotificationIcon = (type) => {
+            switch(type) {
+                case 'balance-add': return 'plus-circle';
+                case 'balance-cut': return 'minus-circle';
+                case 'referral': return 'user-plus';
+                case 'transfer_sent': return 'arrow-up';
+                case 'transfer_received': return 'arrow-down';
+                default: return 'info-circle';
+            }
+        };
+
+        const loadBalanceData = () => {
+            const balanceAmountElement = document.getElementById('balance-amount');
+            if (balanceAmountElement) {
+                balanceAmountElement.textContent = (userData.balance || 0).toFixed(1);
+            }
+            
+            const dailyLimit = userData.daily_limit || 100;
+            const usedToday = userData.used_today || 0;
+            
+            const freeUsedElement = document.getElementById('free-used');
+            if (freeUsedElement) {
+                freeUsedElement.textContent = `${usedToday}/${dailyLimit}`;
+            }
+            
+            const referralBonusElement = document.getElementById('referral-bonus');
+            if (referralBonusElement) {
+                referralBonusElement.textContent = (userData.referral_bonus || 5).toFixed(1);
+            }
+            
+            // Render referral section
+            const refLink = `https://t.me/BomberBytebot/app?startapp=${userData.id}`;
+            const referralSection = document.getElementById('referral-section');
+            if (referralSection) {
+                referralSection.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <input type="text" value="${refLink}" readonly 
+                               style="width: 100%; padding: 12px; border-radius: 10px; 
+                                      border: 1px dashed white; background: rgba(255,255,255,0.1); 
+                                      color: white; font-size: 0.9rem;">
+                    </div>
+                    <button class="btn btn-success" onclick="copyToClipboard('${refLink}')">
+                        <i class="fas fa-copy"></i> Copy Christmas Referral Link
+                    </button>
+                `;
+            }
+        };
+
+        const loadAdminData = async () => {
+            if (!isAdmin) return;
+            
+            try {
+                const data = await fetchWithRetry(`${BACKEND_API_URL}?action=admin_data`);
+                
+                if (data.error) {
+                    console.error('Admin data error:', data.error);
+                    return;
+                }
+                
+                // Update stats
+                const adminTotalUsersElement = document.getElementById('admin-total-users');
+                const adminActiveTodayElement = document.getElementById('admin-active-today');
+                const adminTotalOtpsElement = document.getElementById('admin-total-otps');
+                const adminRevenueElement = document.getElementById('admin-revenue');
+                const adminTotalBalanceElement = document.getElementById('admin-total-balance');
+                const adminTodayRevenueElement = document.getElementById('admin-today-revenue');
+                
+                if (adminTotalUsersElement) adminTotalUsersElement.textContent = data.total_users || 0;
+                if (adminActiveTodayElement) adminActiveTodayElement.textContent = data.active_today || 0;
+                if (adminTotalOtpsElement) adminTotalOtpsElement.textContent = data.total_otps || 0;
+                if (adminRevenueElement) adminRevenueElement.textContent = (data.revenue || 0).toFixed(1) + ' 💎';
+                if (adminTotalBalanceElement) adminTotalBalanceElement.textContent = (data.total_balance || 0).toFixed(1) + ' 💎';
+                if (adminTodayRevenueElement) adminTodayRevenueElement.textContent = (data.today_revenue || 0).toFixed(1) + ' 💎';
+                
+                // Update settings
+                const adminOtpPriceElement = document.getElementById('admin-otp-price');
+                const adminReferralBonusElement = document.getElementById('admin-referral-bonus');
+                const adminDailyLimitElement = document.getElementById('admin-daily-limit');
+                const adminTransferFeeElement = document.getElementById('admin-transfer-fee');
+                const adminMinTransferElement = document.getElementById('admin-min-transfer');
+                
+                if (adminOtpPriceElement) adminOtpPriceElement.value = data.settings?.otp_price || 1;
+                if (adminReferralBonusElement) adminReferralBonusElement.value = data.settings?.referral_bonus || 5;
+                if (adminDailyLimitElement) adminDailyLimitElement.value = data.settings?.daily_limit || 100;
+                if (adminTransferFeeElement) adminTransferFeeElement.value = data.settings?.transfer_fee || 0.1;
+                if (adminMinTransferElement) adminMinTransferElement.value = data.settings?.min_transfer || 10;
+                
+                // Load users list
+                renderUsersList(data.users || []);
+                
+                // Load operations log
+                renderOperationsList(data.operations || []);
+                
+                // Populate user filter
+                populateUserFilter(data.users || []);
+                
+            } catch (error) {
+                console.error('Failed to load admin data:', error);
+            }
+        };
+
+        const renderUsersList = (users) => {
+            const listEl = document.getElementById('admin-users-list');
+            if (!listEl) return;
+            
+            listEl.innerHTML = '';
+            
+            users.forEach(user => {
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                userItem.innerHTML = `
+                    <div>
+                        <strong>${user.first_name} ${user.last_name || ''}</strong>
+                        <br><small>ID: ${user.id} | @${user.username || 'no-username'} | Balance: ${(user.balance || 0).toFixed(1)} 💎</small>
+                        <br><small>Used Today: ${user.used_today || 0} | Total: ${user.total_used || 0} | Ref: ${user.referrals || 0}</small>
+                    </div>
+                    <div class="user-actions">
+                        <button class="action-btn-small btn-add" onclick="adminQuickAction(${user.id}, 'add', 5)">+5</button>
+                        <button class="action-btn-small btn-remove" onclick="adminQuickAction(${user.id}, 'remove', 5)">-5</button>
+                        ${user.banned ? 
+                            '<button class="action-btn-small btn-unban" onclick="adminQuickAction(' + user.id + ', \'unban\')">Unban</button>' :
+                            '<button class="action-btn-small btn-ban" onclick="adminQuickAction(' + user.id + ', \'ban\')">Ban</button>'
+                        }
+                    </div>
+                `;
+                listEl.appendChild(userItem);
+            });
+        };
+
+        const renderOperationsList = (operations) => {
+            const listEl = document.getElementById('admin-operations-list');
+            if (!listEl) return;
+            
+            listEl.innerHTML = '';
+            
+            if (!operations || operations.length === 0) {
+                listEl.innerHTML = '<div class="empty-state"><i class="fas fa-list"></i><p>No operations found</p></div>';
+                return;
+            }
+            
+            const table = document.createElement('table');
+            table.className = 'operations-table';
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Action</th>
+                        <th>User</th>
+                        <th>Target</th>
+                        <th>Details</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${operations.map(op => `
+                        <tr onclick="showAdminOperationDetails(${JSON.stringify(op).replace(/"/g, '&quot;')})" style="cursor: pointer;">
+                            <td>#${op.id}</td>
+                            <td><span class="history-status status-${op.action === 'send_otp' ? 'completed' : 'pending'}">${op.action}</span></td>
+                            <td>${op.admin_name || 'System'}</td>
+                            <td>${op.target_user_name ? `<a href="${op.target_username ? 'https://t.me/' + op.target_username : 'https://t.me/BomberBytebot/app?startapp=' + op.target_user_id}" class="user-profile-link" target="_blank">${op.target_user_name}</a>` : 'N/A'}</td>
+                            <td>${op.details || 'N/A'}</td>
+                            <td>${formatUserTime(op.timestamp)}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+            
+            listEl.appendChild(table);
+        };
+
+        const populateUserFilter = (users) => {
+            const filterEl = document.getElementById('log-user-filter');
+            if (!filterEl) return;
+            
+            filterEl.innerHTML = '<option value="">All Users</option>';
+            
+            users.forEach(user => {
+                const name = `${user.first_name} ${user.last_name || ''}`.trim();
+                const option = document.createElement('option');
+                option.value = user.id;
+                option.textContent = `${name} (ID: ${user.id})`;
+                filterEl.appendChild(option);
+            });
+        };
+
+        const applyLogFilter = async () => {
+            const actionFilter = document.getElementById('log-action-filter').value;
+            const userFilter = document.getElementById('log-user-filter').value;
+            const dateFilter = document.getElementById('log-date-filter').value;
+            
+            try {
+                const data = await fetchWithRetry(`${BACKEND_API_URL}?action=admin_operations&filter_action=${actionFilter}&filter_user=${userFilter}&filter_date=${dateFilter}`);
+                
+                if (data.operations) {
+                    renderOperationsList(data.operations);
+                }
+            } catch (error) {
+                console.error('Failed to apply filter:', error);
+            }
+        };
+
+        const clearLogFilter = () => {
+            document.getElementById('log-action-filter').value = '';
+            document.getElementById('log-user-filter').value = '';
+            document.getElementById('log-date-filter').value = '';
+            loadAdminData();
+        };
+
+        // Admin functions - ALL USING FIXED BACKEND URL
+        const adminAddBalance = async () => {
+            const userId = document.getElementById('admin-user-id').value;
+            const amount = parseFloat(document.getElementById('admin-balance-amount').value);
+            
+            if (!userId || !amount) {
+                tg.showAlert('Please enter User ID and Amount');
+                return;
+            }
+            
+            await adminAction('add_balance', { user_id: userId, amount: amount });
+        };
+
+        const adminRemoveBalance = async () => {
+            const userId = document.getElementById('admin-user-id').value;
+            const amount = parseFloat(document.getElementById('admin-balance-amount').value);
+            
+            if (!userId || !amount) {
+                tg.showAlert('Please enter User ID and Amount');
+                return;
+            }
+            
+            await adminAction('remove_balance', { user_id: userId, amount: amount });
+        };
+
+        const adminBanUser = async () => {
+            const userId = document.getElementById('admin-user-id').value;
+            if (!userId) {
+                tg.showAlert('Please enter User ID');
+                return;
+            }
+            
+            await adminAction('ban_user', { user_id: userId });
+        };
+
+        const adminUnbanUser = async () => {
+            const userId = document.getElementById('admin-user-id').value;
+            if (!userId) {
+                tg.showAlert('Please enter User ID');
+                return;
+            }
+            
+            await adminAction('unban_user', { user_id: userId });
+        };
+
+        const adminSaveSettings = async () => {
+            const settings = {
+                otp_price: parseFloat(document.getElementById('admin-otp-price').value),
+                referral_bonus: parseFloat(document.getElementById('admin-referral-bonus').value),
+                daily_limit: parseInt(document.getElementById('admin-daily-limit').value),
+                transfer_fee: parseFloat(document.getElementById('admin-transfer-fee').value),
+                min_transfer: parseFloat(document.getElementById('admin-min-transfer').value)
+            };
+            
+            await adminAction('save_settings', settings);
+        };
+
+        const adminGiftToAll = async () => {
+            const amount = parseFloat(document.getElementById('gift-all-amount').value);
+            
+            if (!amount || amount <= 0) {
+                tg.showAlert('Please enter a valid amount');
+                return;
+            }
+            
+            const confirmation = await showAdminConfirmationDialog(
+                'Gift to All Users',
+                `Are you sure you want to gift ${amount} 💎 to ALL non-banned users?`,
+                amount
+            );
+            
+            if (confirmation) {
+                await adminAction('gift_to_all', { amount: amount });
+            }
+        };
+
+        const adminCutFromAll = async () => {
+            const amount = parseFloat(document.getElementById('cut-all-amount').value);
+            
+            if (!amount || amount <= 0) {
+                tg.showAlert('Please enter a valid amount');
+                return;
+            }
+            
+            const confirmation = await showAdminConfirmationDialog(
+                'Cut from All Users',
+                `Are you sure you want to cut ${amount} 💎 from ALL users with sufficient balance?`,
+                amount
+            );
+            
+            if (confirmation) {
+                await adminAction('cut_from_all', { amount: amount });
+            }
+        };
+
+        const adminSendMessage = async () => {
+            const title = document.getElementById('admin-message-title').value;
+            const message = document.getElementById('admin-message-content').value;
+            
+            if (!title.trim() || !message.trim()) {
+                tg.showAlert('Please enter both title and message');
+                return;
+            }
+            
+            const confirmation = await showAdminConfirmationDialog(
+                'Send Message to All',
+                `Are you sure you want to send this message to ALL users?`,
+                null,
+                title,
+                message
+            );
+            
+            if (confirmation) {
+                await adminAction('send_to_all', { title: title, message: message });
+            }
+        };
+
+        const showAdminConfirmationDialog = (title, message, amount = null, extraTitle = null, extraMessage = null) => {
+            return new Promise((resolve) => {
+                const confirmationBody = document.getElementById('confirmation-body');
+                
+                let amountHtml = '';
+                if (amount !== null) {
+                    amountHtml = `<div class="confirmation-amount">${amount} 💎</div>`;
+                }
+                
+                let extraHtml = '';
+                if (extraTitle && extraMessage) {
+                    extraHtml = `
+                        <div style="margin: 15px 0; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                            <div style="font-weight: 600; margin-bottom: 5px;">${extraTitle}</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">${extraMessage}</div>
+                        </div>
+                    `;
+                }
+                
+                confirmationBody.innerHTML = `
+                    <div class="confirmation-title">${title}</div>
+                    <div class="confirmation-message">${message}</div>
+                    ${amountHtml}
+                    ${extraHtml}
+                    <div class="confirmation-buttons">
+                        <button class="btn btn-danger" id="admin-confirm-cancel">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                        <button class="btn btn-success" id="admin-confirm-ok">
+                            <i class="fas fa-check"></i>
+                            Confirm
+                        </button>
+                    </div>
+                `;
+                
+                document.getElementById('confirmation-dialog').style.display = 'flex';
+                
+                document.getElementById('admin-confirm-cancel').addEventListener('click', () => {
+                    document.getElementById('confirmation-dialog').style.display = 'none';
+                    resolve(false);
+                });
+                
+                document.getElementById('admin-confirm-ok').addEventListener('click', () => {
+                    document.getElementById('confirmation-dialog').style.display = 'none';
+                    resolve(true);
+                });
+            });
+        };
+
+        const adminAction = async (action, data) => {
+            try {
+                const result = await fetchWithRetry(`${BACKEND_API_URL}?action=admin_action`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        admin_action: action,
+                        ...data
+                    })
+                });
+                
+                if (result.success) {
+                    tg.showAlert('🎄 Action completed successfully!');
+                    loadAdminData();
+                } else {
+                    tg.showAlert('Error: ' + result.error);
+                }
+                
+            } catch (error) {
+                tg.showAlert('Network error: ' + error.message);
+            }
+        };
+
+        // Global functions
+        window.copyToClipboard = (text) => {
+            navigator.clipboard.writeText(text).then(() => {
+                tg.showAlert('🎄 Copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                tg.showAlert('🎄 Copied to clipboard!');
+            });
+        };
+
+        window.copyUserId = copyUserId;
+
+        window.adminQuickAction = (userId, action, amount = 5) => {
+            document.getElementById('admin-user-id').value = userId;
+            document.getElementById('admin-balance-amount').value = amount;
+            
+            if (action === 'add') {
+                adminAddBalance();
+            } else if (action === 'remove') {
+                adminRemoveBalance();
+            } else if (action === 'ban') {
+                adminBanUser();
+            } else if (action === 'unban') {
+                adminUnbanUser();
+            }
+        };
+
+        window.showOperationDetails = (operation) => {
+            const popupBody = document.getElementById('popup-body');
+            popupBody.innerHTML = `
+                <h2>Operation #${operation.operation_id} Details</h2>
+                <div class="operation-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Phone Number:</span>
+                        <span class="detail-value">${operation.phone}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">OTPs Requested:</span>
+                        <span class="detail-value">${operation.amount}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Successful OTPs:</span>
+                        <span class="detail-value">${operation.successful}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Cost:</span>
+                        <span class="detail-value">${(operation.cost || 0).toFixed(1)} 💎</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value"><span class="history-status status-${operation.status}">${operation.status}</span></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Date:</span>
+                        <span class="detail-value">${formatUserTime(operation.timestamp)}</span>
+                    </div>
+                </div>
+                <button class="popup-close-btn">Close</button>
+            `;
+            document.getElementById('popup').style.display = 'flex';
+        };
+
+        window.showAdminOperationDetails = (operation) => {
+            const popupBody = document.getElementById('popup-body');
+            const userLink = operation.target_username ? 
+                `https://t.me/${operation.target_username}` : 
+                `https://t.me/BomberBytebot/app?startapp=${operation.target_user_id}`;
+            
+            popupBody.innerHTML = `
+                <h2>Operation #${operation.id} Details</h2>
+                <div class="operation-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Action:</span>
+                        <span class="detail-value">${operation.action}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Admin:</span>
+                        <span class="detail-value">${operation.admin_name || 'System'}</span>
+                    </div>
+                    ${operation.target_user_id ? `
+                    <div class="detail-row">
+                        <span class="detail-label">Target User:</span>
+                        <span class="detail-value"><a href="${userLink}" class="user-profile-link" target="_blank">${operation.target_user_name || 'N/A'}</a></span>
+                    </div>
+                    ` : ''}
+                    ${operation.target_phone ? `
+                    <div class="detail-row">
+                        <span class="detail-label">Target Phone:</span>
+                        <span class="detail-value">${operation.target_phone}</span>
+                    </div>
+                    ` : ''}
+                    <div class="detail-row">
+                        <span class="detail-label">Details:</span>
+                        <span class="detail-value">${operation.details || 'N/A'}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Date:</span>
+                        <span class="detail-value">${formatUserTime(operation.timestamp)}</span>
+                    </div>
+                </div>
+                <button class="popup-close-btn">Close</button>
+            `;
+            document.getElementById('popup').style.display = 'flex';
+        };
+
+        window.showTransactionDetails = async (txHash, event = null) => {
+            if (event) event.stopPropagation();
+            
+            try {
+                // Fetch transaction details from server
+                const data = await fetchWithRetry(`${BACKEND_API_URL}?action=transaction_details`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        tx_hash: txHash
+                    })
+                });
+                
+                if (data.error) {
+                    tg.showAlert('Failed to load transaction details: ' + data.error);
+                    return;
+                }
+                
+                const transaction = data.transaction;
+                const isSender = transaction.sender_id == userData.id;
+                const isReceiver = transaction.receiver_id == userData.id;
+                
+                const popupBody = document.getElementById('popup-body');
+                popupBody.innerHTML = `
+                    <div class="tx-details-popup">
+                        <div class="tx-header">
+                            <div class="tx-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h2>Transaction Details</h2>
+                        </div>
+                        
+                        <div class="tx-hash-large" onclick="copyToClipboard('${txHash}')">
+                            ${txHash}
+                            <div style="font-size: 0.7rem; color: var(--text-tertiary); margin-top: 5px;">
+                                Click to copy
+                            </div>
+                        </div>
+                        
+                        <div class="tx-participants">
+                            <div class="tx-participant sender">
+                                <div class="tx-participant-label">Sender</div>
+                                <div class="tx-participant-name">${transaction.sender_name}</div>
+                                <div class="tx-participant-id">ID: ${transaction.sender_id}</div>
+                                ${transaction.sender_username ? `<div class="tx-participant-id">@${transaction.sender_username}</div>` : ''}
+                            </div>
+                            
+                            <div class="tx-participant receiver">
+                                <div class="tx-participant-label">Receiver</div>
+                                <div class="tx-participant-name">${transaction.receiver_name}</div>
+                                <div class="tx-participant-id">ID: ${transaction.receiver_id}</div>
+                                ${transaction.receiver_username ? `<div class="tx-participant-id">@${transaction.receiver_username}</div>` : ''}
+                            </div>
+                        </div>
+                        
+                        <div class="tx-amount-card">
+                            <div style="font-size: 0.9rem; color: var(--text-tertiary);">Amount Transferred</div>
+                            <div class="tx-amount">${transaction.amount} 💎</div>
+                            <div class="tx-fee">Fee: ${transaction.fee} 💎</div>
+                            <div class="tx-total">Total: ${(parseFloat(transaction.amount) + parseFloat(transaction.fee)).toFixed(1)} 💎</div>
+                        </div>
+                        
+                        <div class="tx-timestamp">
+                            <i class="far fa-clock"></i>
+                            ${formatUserTime(Math.floor(new Date(transaction.timestamp).getTime() / 1000))}
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 25px;">
+                            <button class="popup-close-btn">Close</button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('popup').style.display = 'flex';
+                
+            } catch (error) {
+                console.error('Failed to load transaction details:', error);
+                tg.showAlert('Failed to load transaction details');
+            }
+        };
+
+        // Close popup when clicking outside or on close button
+        document.getElementById('popup').addEventListener('click', (e) => {
+            if (e.target.id === 'popup' || e.target.classList.contains('popup-close-btn')) {
+                document.getElementById('popup').style.display = 'none';
+            }
+        });
+
+        // Close confirmation dialog
+        document.getElementById('confirmation-dialog').addEventListener('click', (e) => {
+            if (e.target.id === 'confirmation-dialog') {
+                document.getElementById('confirmation-dialog').style.display = 'none';
+            }
+        });
+
+        // Initialize app
+        initApp();
+    });
+    </script>
+</body>
+</html>
